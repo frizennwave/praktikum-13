@@ -13,10 +13,10 @@ Aplikasi toko online sederhana berbasis **Laravel 13** dengan sistem autentikasi
 ![Products](./public/images/products.png)
 
 ### Product
-[!Product](./public/images/product.png)
+![Product](./public/images/product.png)
 
 ### Profile
-[!Profile](./public/images/profile.png)
+![Profile](./public/images/profile.png)
 
 ---
 
