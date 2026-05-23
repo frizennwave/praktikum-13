@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Toko Online Laravel')</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="{{ url('/') }}">
+                <i class="bi bi-bag-heart-fill me-2"></i>LaravelShop
+            </a>
+            <button class="navbar-toggler" type="text/嚴" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <form class="d-flex mx-auto my-2 my-lg-0 w-50" action="#" method="GET">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Cari produk impianmu..." aria-label="Search">
+                        <button class="btn btn-success" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link position-relative me-3" href="#">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                3
+                            </span>
+                        </a>
+                    </li>
+
+                    @guest
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-light btn-sm px-3 me-2" href="#">Masuk</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-success btn-sm px-3 text-white" href="#">Daftar</a>
+                        </li>
+                    @else
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle me-1"></i> {{ Auth::user()->name }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-menu-item dropdown-item" href="#">Transaksi Saya</a></li>
+                                <li><a class="dropdown-menu-item dropdown-item" href="#">Pengaturan</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                        <i class="bi bi-box-arrow-right me-1"></i> Keluar
+                                    </a>
+                                    <form id="logout-form" action="#" method="POST" class="d-none">
+                                        @csrf
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    @endguest
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-4">
+        @yield('content')
+    </main>
+
+    <footer class="bg-dark text-white pt-4 pb-2 border-top border-secondary">
+        <div class="container text-md-left">
+            <div class="row text-md-left">
+                <div class="col-md-4 col-lg-4 col-xl-4 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-success">LaravelShop</h5>
+                    <p>Platform e-commerce modern, cepat, dan aman untuk memenuhi segala kebutuhan harian Anda.</p>
+                </div>
+
+                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Bantuan</h5>
+                    <p><a href="#" class="text-white text-decoration-none">Cara Belanja</a></p>
+                    <p><a href="#" class="text-white text-decoration-none">Hubungi Kami</a></p>
+                    <p><a href="#" class="text-white text-decoration-none">Lacak Pesanan</a></p>
+                </div>
+
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Kontak</h5>
+                    <p><i class="bi bi-house-door-fill me-2"></i> Jakarta, Indonesia</p>
+                    <p><i class="bi bi-envelope-fill me-2"></i> support@laravelshop.com</p>
+                    <p><i class="bi bi-telephone-fill me-2"></i> +62 812 3456 7890</p>
+                </div>
+            </div>
+
+            <hr class="mb-3 mt-4 text-secondary">
+
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="text-muted">© {{ date('Y') }} <strong>LaravelShop</strong>. Hak Cipta Dilindungi.</p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-end me-3">
+                        <a href="#" class="text-white me-3 fs-5"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3 fs-5"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white me-3 fs-5"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
