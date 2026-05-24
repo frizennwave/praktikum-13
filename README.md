@@ -253,4 +253,4 @@ praktikum-13/
 
 ## 📝 Lisensi
 
-Proyek ini dibuat untuk keperluan **praktikum akademik** — Pemrograman Web Berbasis Framework, Tahun Ajaran 2024/2025.
+Proyek ini dibuat untuk keperluan **praktikum akademik** — Pemrograman Web Berbasis Framework, Tahun Ajaran 2025/2026.
